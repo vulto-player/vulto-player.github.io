@@ -238,7 +238,6 @@ section,
   width: 100%;
 }
 .split > .wrap,
-.split-row,
 .end {
   display: grid;
   gap: 2.5rem 1.5rem;
@@ -292,16 +291,6 @@ section,
   font-weight: 600;
 }
 
-/* two screens: choosing, then the film from edge to edge */
-.watch {
-  padding: 0;
-  background: radial-gradient(70% 40% at 50% 76%, rgba(52, 120, 140, 0.3), transparent 70%);
-}
-.watch .split-row,
-.cinema {
-  min-height: 100svh;
-  padding-block: var(--top) var(--foot);
-}
 .ticks {
   list-style: none;
   padding: 0;
@@ -362,10 +351,6 @@ section,
   .dusk {
     height: 48svh;
     object-fit: cover;
-  }
-  .cinema {
-    min-height: 0;
-    padding-top: 0;
   }
 }
 @media (min-width: 64rem) {
@@ -491,7 +476,6 @@ dt {
   }
   /* 12 columns, words on five and the picture on seven: one line down the whole page */
   .split > .wrap,
-  .split-row,
   .end,
   .legal {
     grid-template-columns: calc((100% + 1.5rem) * 5 / 12 - 1.5rem) minmax(0, 1fr);
