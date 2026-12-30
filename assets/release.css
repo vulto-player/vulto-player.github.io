@@ -1,0 +1,15 @@
+/* The one release switch.
+   Before there is an installer:  --released: initial;
+   Once the installer is public:  --released: ;          (an empty value, nothing after the colon)
+   It swaps "Coming soon for Windows" for "Download for Windows" and shows the SmartScreen note. */
+:root {
+  --released: ;
+}
+.soon {
+  --hide: var(--released) none;
+  display: var(--hide, contents);
+}
+.released {
+  --show: var(--released) contents;
+  display: var(--show, none);
+}

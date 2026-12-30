@@ -1,0 +1,576 @@
+/* Vulto: a dark room where something is on. The screens are the only light. */
+@font-face {
+  font-family: Figtree;
+  font-weight: 300 900;
+  font-display: swap;
+  src: url(fonts/figtree-latin-ext.woff2) format("woff2");
+  unicode-range: U+100-113, U+116-12B, U+139-14D, U+154-161, U+16A-17E, U+1E00-1EFF;
+}
+@font-face {
+  font-family: Figtree;
+  font-weight: 300 900;
+  font-display: swap;
+  src: url(fonts/figtree-latin.woff2) format("woff2");
+  unicode-range:
+    U+0-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+2013-2014, U+2018-201E, U+2022, U+2026, U+20AC,
+    U+2122;
+}
+
+:root {
+  color-scheme: dark;
+  --bg: #0a0c11;
+  --raise: #171b25;
+  --line: rgba(236, 232, 225, 0.11);
+  --ink: #ece8e1;
+  --ink-2: #bcb8b0;
+  --mute: #a5a4ab;
+  --accent: #aec4e8;
+  --accent-ink: #07101f;
+  --wrap: min(100% - 2 * clamp(1.25rem, 5vw, 4rem), 82rem);
+  --nav: 4rem;
+  /* every section: its words start here, one screen after another */
+  --top: 6rem;
+  --foot: 3rem;
+  --e3: 0 2rem 5rem rgba(0, 0, 0, 0.7), 0 0.5rem 1.25rem rgba(0, 0, 0, 0.5);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+/* the page grows with the window, so a section fills a laptop and a large screen alike */
+html {
+  background: var(--bg);
+  font-size: clamp(1rem, min(0.52rem + 0.53vw, 1.78vh), 1.75rem);
+}
+body {
+  color: var(--ink);
+  font:
+    400 1.0625rem / 1.6 Figtree,
+    "Segoe UI",
+    system-ui,
+    sans-serif;
+}
+::selection {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+a {
+  color: inherit;
+  text-underline-offset: 0.25em;
+}
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 0.375rem;
+}
+.wrap {
+  width: var(--wrap);
+  margin-inline: auto;
+}
+.skip {
+  position: absolute;
+  top: 0.5rem;
+  left: 0;
+  z-index: 10;
+  padding: 0.75rem 1rem;
+  background: var(--ink);
+  color: var(--bg);
+  border-radius: 0.625rem;
+  translate: 0 -200%;
+}
+.skip:focus {
+  translate: 0;
+}
+
+/* glass, on chrome only */
+.nav {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 5;
+  background: rgba(10, 12, 17, 0.94);
+  backdrop-filter: blur(18px) saturate(1.4);
+  border-bottom: 1px solid var(--line);
+}
+.nav .wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  min-height: var(--nav);
+}
+.brand {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+.nav nav {
+  display: flex;
+  gap: 0.25rem;
+  margin-left: auto;
+}
+.nav nav a,
+.lang a,
+.links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding-inline: 0.75rem;
+  font-weight: 500;
+  color: var(--ink-2);
+  text-decoration: none;
+  border-radius: 0.625rem;
+  transition:
+    color 0.2s,
+    background-color 0.2s;
+}
+.nav nav a:hover,
+.lang a:hover,
+.links a:hover {
+  color: var(--ink);
+  background: rgba(236, 232, 225, 0.09);
+}
+.lang a {
+  border: 1px solid var(--line);
+}
+
+h1,
+h2 {
+  font-weight: 800;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+h1 {
+  font-size: clamp(2.5rem, 7vw, 5rem);
+}
+h2 {
+  font-size: clamp(2.125rem, 5vw, 3.5rem);
+}
+p,
+li,
+dd {
+  text-wrap: pretty;
+  color: var(--ink-2);
+}
+.lead,
+.big {
+  font-size: clamp(1.125rem, 1.6vw, 1.25rem);
+  line-height: 1.5;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
+.btn,
+.status {
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+  padding-inline: 1.375rem;
+  border-radius: 0.75rem;
+  font-weight: 700;
+}
+.btn {
+  display: inline-flex;
+  text-decoration: none;
+  background: var(--raise);
+  border: 1px solid rgba(236, 232, 225, 0.24);
+  color: var(--ink);
+  transition:
+    background-color 0.2s,
+    translate 0.2s;
+}
+.btn:hover {
+  background: #242a38;
+  translate: 0 -2px;
+}
+.btn:active {
+  translate: 0 1px;
+}
+.btn.primary {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+.btn.primary:hover {
+  background: #cfdcf2;
+}
+/* a state, not a control: no fill, no hover, a small lamp that says "not yet" */
+.status {
+  display: inline-flex;
+  gap: 0.75rem;
+  padding-inline: 0.5rem;
+  color: var(--ink);
+}
+.status::before {
+  content: "";
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+/* one section, one screen: the words at the top left, the picture on the right */
+section,
+.closing {
+  position: relative;
+  min-height: 100svh;
+  padding-block: var(--top) var(--foot);
+}
+.copy > * + * {
+  margin-top: 1.25rem;
+}
+.shot,
+.tv {
+  border: 1px solid var(--line);
+  border-radius: 0.875rem;
+  box-shadow: var(--e3);
+}
+.shot {
+  width: 100%;
+}
+.split > .wrap,
+.split-row,
+.end {
+  display: grid;
+  gap: 2.5rem 1.5rem;
+  align-items: start;
+}
+
+/* the first screen: a window lights the room, somebody sits in front of it, and it sinks into the dark */
+.hero {
+  display: flex;
+  height: 100svh;
+  min-height: 38rem;
+  padding-bottom: 1.5rem;
+  background: radial-gradient(60% 55% at 50% 72%, rgba(52, 120, 140, 0.4), transparent 72%);
+}
+.hero-text {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.hero .lead {
+  margin-block: 1rem 1.5rem;
+  max-width: 40rem;
+  text-wrap: balance;
+}
+.room {
+  position: relative;
+  margin-bottom: auto;
+  margin-top: 2.25rem;
+  overflow: hidden;
+  border-radius: 0.875rem 0.875rem 0 0;
+  mask-image: linear-gradient(#000 72%, transparent);
+}
+.screen {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 0.875rem 0.875rem 0 0;
+}
+.figure {
+  position: absolute;
+  bottom: 0;
+  left: 62%;
+  width: 26%;
+  translate: -50%;
+}
+
+.shelves {
+  background: radial-gradient(60% 60% at 70% 50%, rgba(150, 92, 60, 0.2), transparent 70%);
+}
+.note {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* two screens: choosing, then the film from edge to edge */
+.watch {
+  padding: 0;
+  background: radial-gradient(70% 40% at 50% 76%, rgba(52, 120, 140, 0.3), transparent 70%);
+}
+.watch .split-row,
+.cinema {
+  min-height: 100svh;
+  padding-block: var(--top) var(--foot);
+}
+.ticks {
+  list-style: none;
+  padding: 0;
+}
+.ticks li {
+  padding-block: 0.75rem;
+  border-top: 1px solid var(--line);
+  color: var(--ink);
+}
+
+/* the television in a dark room, its light on the wall, and the one who is watching */
+.den {
+  position: relative;
+  overflow: hidden;
+  padding: 1.5rem 1.5rem 9rem;
+  border-radius: 0.875rem;
+  background: radial-gradient(90% 70% at 50% 40%, #5b2f22, #1a1113 62%, #0d0c10);
+}
+.tv {
+  position: relative;
+  padding: 0.375rem;
+  background: #000;
+}
+.tv img {
+  border-radius: 0.5rem;
+}
+.den .figure {
+  left: 50%;
+  width: 24%;
+  max-height: 8rem;
+}
+
+/* the evening passes behind the words: the picture climbs as the section crosses the screen */
+.giant {
+  --y: 34%;
+  display: block;
+  width: fit-content;
+  font-size: clamp(4rem, 17vw, 14.5rem);
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+  font-weight: 800;
+  text-wrap: nowrap;
+  padding-bottom: 0.12em;
+  color: transparent;
+  background:
+    linear-gradient(rgba(236, 232, 225, 0.35), rgba(236, 232, 225, 0.35)),
+    url(img/dusk.webp) 50% var(--y) / cover;
+  background-clip: text;
+  -webkit-background-clip: text;
+}
+/* where the words are small, the evening gets its own picture */
+.dusk {
+  width: 100%;
+  margin-top: 2.5rem;
+  border-radius: 0.875rem;
+}
+@media (max-width: 63.99rem) {
+  .dusk {
+    height: 48svh;
+    object-fit: cover;
+  }
+  .cinema {
+    min-height: 0;
+    padding-top: 0;
+  }
+}
+@media (min-width: 64rem) {
+  .dusk {
+    display: none;
+  }
+}
+.dark h2 {
+  margin-bottom: 1.5rem;
+}
+
+/* a joke, with the measured numbers beside it. The drawing moves by itself and rests when less
+   motion is asked for (assets/popcorn.svg) */
+.popcorn {
+  width: 100%;
+  max-height: 68svh;
+}
+
+/* the one lit room: nothing to hide here */
+.private {
+  background: var(--accent);
+}
+.private h2,
+.private dt {
+  color: var(--accent-ink);
+}
+.private p,
+.private dd {
+  color: #22304a;
+}
+.private :focus-visible {
+  outline-color: var(--accent-ink);
+}
+.private .shot {
+  border: 0;
+  box-shadow: 0 1.5rem 3rem rgba(7, 16, 31, 0.32);
+}
+dl {
+  display: grid;
+  gap: 1.25rem 1.5rem;
+}
+dl div {
+  padding-top: 0.875rem;
+  border-top: 1px solid rgba(7, 16, 31, 0.28);
+}
+dt {
+  font-weight: 700;
+  font-size: 1.125rem;
+}
+.house dl {
+  margin-top: 1.5rem;
+}
+
+/* the end: the ghost, then the small print */
+.smart {
+  margin-top: 1.25rem;
+}
+.links a {
+  padding-inline: 0;
+}
+.closing > .wrap {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 3rem;
+  min-height: calc(100svh - var(--top) - var(--foot));
+}
+.ghost {
+  width: 100%;
+  height: 28rem;
+  object-fit: contain;
+  object-position: 0 50%;
+  filter: drop-shadow(0 0 4rem rgba(174, 196, 232, 0.28));
+}
+.legal {
+  display: grid;
+  gap: 1rem 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.9375rem;
+}
+.legal p {
+  color: var(--mute);
+}
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+}
+.smart summary {
+  cursor: pointer;
+  min-height: 2.75rem;
+}
+
+@media (max-width: 51.99rem) {
+  .nav nav {
+    display: none;
+  }
+  .lang {
+    margin-left: auto;
+  }
+  .btn,
+  .status {
+    padding-inline: 1.125rem;
+  }
+}
+@media (min-width: 40rem) {
+  .house dl {
+    grid-template-columns: 1fr 1fr;
+  }
+  .legal {
+    grid-template-columns: 1fr 1fr;
+  }
+  .links {
+    grid-column: 1 / -1;
+  }
+}
+@media (min-width: 64rem) {
+  :root {
+    --wrap: min(100% - 8rem, 82rem);
+    --top: 7.5rem;
+    --foot: 4.75rem;
+  }
+  /* 12 columns, words on five and the picture on seven: one line down the whole page */
+  .split > .wrap,
+  .split-row,
+  .end,
+  .legal {
+    grid-template-columns: calc((100% + 1.5rem) * 5 / 12 - 1.5rem) minmax(0, 1fr);
+  }
+  .copy {
+    padding-right: 2rem;
+  }
+  .links {
+    grid-column: 1 / -1;
+  }
+  .hero {
+    text-align: center;
+  }
+  .hero .lead {
+    margin-inline: auto;
+  }
+  .hero .actions {
+    justify-content: center;
+    text-align: left;
+  }
+}
+
+/* the page comes on once, then stands: the words rise, the window lights up. Without motion it is
+   simply there */
+@media (prefers-reduced-motion: no-preference) {
+  .m-enter [data-enter] :is(h1, .lead, .actions) {
+    animation: rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .m-enter [data-enter] .lead {
+    animation-delay: 0.12s;
+  }
+  .m-enter [data-enter] .actions {
+    animation-delay: 0.2s;
+  }
+  .m-enter [data-enter] .screen {
+    animation: on 1.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .m-enter [data-enter] .figure {
+    animation: seen 0.9s 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 1rem;
+  }
+}
+@keyframes on {
+  from {
+    filter: brightness(0.12) saturate(0.4);
+    scale: 0.98;
+  }
+}
+@keyframes seen {
+  from {
+    opacity: 0;
+  }
+}
+
+/* 404 */
+.close {
+  display: grid;
+  align-content: center;
+}
+.close h1 {
+  margin-block: 2rem 1.25rem;
+  max-width: 14ch;
+}
+.close .actions {
+  margin-top: 2rem;
+}
+/* the Portuguese line is shorter, so its letters are larger */
+@media (min-width: 64rem) {
+  .giant:lang(pt) {
+    font-size: 18.5rem;
+  }
+}
