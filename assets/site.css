@@ -381,6 +381,36 @@ section,
 .private dd {
   color: #22304a;
 }
+.red {
+  background: #ff4f55;
+}
+.red h2 {
+  color: #1c0305;
+}
+.red p {
+  color: #3d070b;
+}
+.red :focus-visible {
+  outline-color: #1c0305;
+}
+.red .btn {
+  border-color: transparent;
+  background: #1c0305;
+  color: #ece8e1;
+}
+.red .btn:hover {
+  background: #3d070b;
+}
+.red .shot {
+  border: 0;
+  box-shadow: 0 1.5rem 3rem rgba(60, 0, 6, 0.4);
+}
+@media (min-width: 64rem) {
+  .red > .wrap {
+    align-items: center;
+    min-height: calc(100svh - var(--top) - var(--foot));
+  }
+}
 .private :focus-visible {
   outline-color: var(--accent-ink);
 }

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="pt-PT" class="m-enter" data-type="software">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; font-src 'self'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0f0a0b">
+<meta name="page-type" content="software">
+<meta name="site-kind" content="software">
+<title data-k="title">Vulto em Blood: a aplicação, ao vivo nesta página</title>
+<meta data-k="description" name="description" content="O Vulto é um leitor de filmes e séries para Windows. Esta é a versão escrita na linguagem Blood, a correr no teu browser com filmes inventados.">
+<link rel="canonical" href="https://vulto-player.github.io/pt/blood/">
+<link rel="alternate" hreflang="en" href="https://vulto-player.github.io/blood/">
+<link rel="alternate" hreflang="pt-PT" href="https://vulto-player.github.io/pt/blood/">
+<link rel="alternate" hreflang="x-default" href="https://vulto-player.github.io/blood/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://vulto-player.github.io/pt/blood/">
+<meta data-k="og.title" property="og:title" content="Isto não é uma imagem. É o Vulto.">
+<meta data-k="og.description" property="og:description" content="O nosso leitor de filmes e séries, reescrito em Blood e a correr ao vivo na página.">
+<meta property="og:image" content="https://vulto-player.github.io/assets/blood/og-pt.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/blood/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/blood/page.css" id="blood-ui-host-style">
+<script type="module" src="../../assets/blood/page.js"></script>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a data-k="skip" class="skip" href="#main">Saltar para o conteúdo</a>
+    <a class="brand" href="./"><img src="../../assets/blood/wordmark.svg" width="111" height="36" alt="Vulto"></a>
+    <nav data-k="nav.label" aria-label="Secções">
+      <a data-k="nav.try" href="#try">Experimentar</a>
+      <a data-k="nav.both" href="#both">Azul e vermelho</a>
+      <a data-k="nav.get" href="#get">Instalar o Vulto</a>
+    </nav>
+    <p class="lang"><a href="../../blood/" hreflang="en" lang="en" data-k="lang">English</a></p>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" id="try" data-enter aria-labelledby="h-hero">
+  <div class="wrap">
+    <h1 data-k="hero.h1" id="h-hero">Isto não é uma imagem. É&nbsp;o&nbsp;Vulto.</h1>
+    <p data-k="hero.lead" class="lead">O nosso leitor de filmes e séries para Windows, reescrito numa linguagem de programação chamada Blood e a correr aqui mesmo, na página. Abre um filme, faz uma pesquisa, carrega no play.</p>
+    <div class="app">
+      <img class="poster" src="../../assets/blood/img/pt-home-1600.webp" srcset="../../assets/blood/img/pt-home-800.webp 800w, ../../assets/blood/img/pt-home-1600.webp 1600w, ../../assets/blood/img/pt-home-2400.webp 2400w" sizes="90vw" width="2400" height="1500" alt="">
+      <div id="surface" data-height="auto" role="group" data-k="app.label" aria-label="Vulto, ao vivo"><canvas id="back"></canvas><canvas id="labels"></canvas><div id="access"></div></div>
+      <div class="state starting" role="status"><p data-k="app.starting">A abrir o Vulto…</p></div>
+      <div class="state broken" role="alert"><p data-k="app.broken">O Vulto não conseguiu abrir neste browser, por isso isto é só uma imagem. Num browser atualizado deve funcionar.</p></div>
+      <noscript><div class="state still"><p data-k="app.noscript">Para o Vulto correr aqui, liga o JavaScript. Até lá, isto é só uma imagem.</p></div></noscript>
+      <div class="state gone">
+        <img src="../../assets/blood/mark.svg" width="200" height="200" alt="">
+        <p data-k="app.gone">E pronto, desapareceu.</p>
+        <button type="button" class="btn primary again" data-k="app.again">Abrir o Vulto outra vez</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="both" class="both split" aria-labelledby="h-both">
+  <div class="wrap">
+    <div class="copy">
+      <h2 data-k="both.h" id="h-both">O azul é Rust. O&nbsp;vermelho é Blood.</h2>
+      <p data-k="both.p1" class="big">São os dois o Vulto. Escrevemos a aplicação outra vez, do zero, para ver até onde se chegava com uma linguagem tão nova. Deu para a biblioteca, o calendário, o modo TV e o leitor.</p>
+      <p data-k="both.p2">Arrasta a linha para os comparar.</p>
+    </div>
+    <div class="compare">
+      <img src="../../assets/img/pt-home-1600.webp" srcset="../../assets/img/pt-home-800.webp 800w, ../../assets/img/pt-home-1600.webp 1600w, ../../assets/img/pt-home-2400.webp 2400w" sizes="(min-width: 64rem) 54vw, 90vw" width="2400" height="1500" loading="lazy" data-k="both.alt1" alt="O ecrã inicial do Vulto em azul, a versão escrita em Rust">
+      <img class="over" src="../../assets/blood/img/pt-home-1600.webp" srcset="../../assets/blood/img/pt-home-800.webp 800w, ../../assets/blood/img/pt-home-1600.webp 1600w, ../../assets/blood/img/pt-home-2400.webp 2400w" sizes="(min-width: 64rem) 54vw, 90vw" width="2400" height="1500" loading="lazy" data-k="both.alt2" alt="O mesmo ecrã em vermelho, a versão escrita em Blood">
+      <input type="range" min="0" max="100" value="50" data-k="both.slide" aria-label="Quanto mostrar da versão azul">
+      <span class="line"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#ece8e1"/><path d="M19 16l-8 8 8 8M29 16l8 8-8 8" fill="none" stroke="#1c0305" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="closing" id="get">
+  <div class="wrap">
+    <div class="end">
+      <div class="copy">
+        <h2 data-k="close.h" id="h-close">O vermelho ainda não dá para instalar</h2>
+        <p data-k="close.p" class="big">Ainda o estamos a testar no Windows. O azul é grátis e já está pronto.</p>
+        <div class="actions"><a data-k="close.cta" class="btn primary" href="../">Instalar o Vulto azul</a></div>
+      </div>
+      <div>
+        <img class="ghost" src="../../assets/blood/mark.svg" width="200" height="200" loading="lazy" alt="">
+        <dl class="facts">
+          <div><dt data-k="facts.t4">O mesmo código do Windows</dt><dd data-k="facts.d4">Os ecrãs são os da aplicação para Windows. Aqui, só os filmes, a rede e o leitor são a fingir.</dd></div>
+          <div><dt data-k="facts.t1">É tudo inventado</dt><dd data-k="facts.d1">Os filmes, as séries, as pessoas. Se carregares no play, aparece uma imagem e não um filme.</dd></div>
+          <div><dt data-k="facts.t2">Não fica nada guardado</dt><dd data-k="facts.d2">Aqui não há conta nem addons. Quando fechas o separador, esquece o que fizeste.</dd></div>
+          <div><dt data-k="facts.t3">Todos os ecrãs em 1,4&nbsp;MB</dt><dd data-k="facts.d3">Tudo o que consegues abrir aqui vem num só ficheiro. À parte, só as imagens e as letras.</dd></div>
+        </dl>
+      </div>
+    </div>
+    <div class="legal">
+      <p data-k="foot.law">O Vulto não traz filmes, nem fontes, nem uma lista de addons. És tu que escolhes o que adicionas e vês: cumpre a lei do sítio onde vives e as condições dos serviços que usas.</p>
+      <p class="links"><a data-k="foot.home" href="../">A página azul</a> <a data-k="foot.credits" href="https://github.com/vulto-player/vulto-player.github.io/blob/main/CREDITS.md">Créditos</a> <a href="../../blood/" hreflang="en" lang="en" data-k="foot.lang">English</a></p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,268 @@
+/* Vulto in red: the same dark room, another light. The room itself is in ../site.css */
+@font-face { font-family: blood-body; src: url(fonts/body.woff2) format("woff2"); }
+@font-face { font-family: blood-figures; src: url(fonts/figures.woff2) format("woff2"); }
+@font-face { font-family: blood-medium; src: url(fonts/medium.woff2) format("woff2"); }
+@font-face { font-family: blood-strong; src: url(fonts/strong.woff2) format("woff2"); }
+@font-face { font-family: blood-bold; src: url(fonts/bold.woff2) format("woff2"); }
+@font-face { font-family: blood-heading; src: url(fonts/heading.woff2) format("woff2"); }
+@font-face { font-family: blood-display; src: url(fonts/display.woff2) format("woff2"); }
+
+:root {
+  --bg: #0f0a0b;
+  --raise: #201719;
+  --ink-2: #beb6b1;
+  --mute: #aca3a4;
+  --accent: #ff4f55;
+  --accent-ink: #1c0305;
+}
+.nav {
+  background: rgba(15, 10, 11, 0.94);
+}
+.btn:hover {
+  background: #33262a;
+}
+.btn.primary:hover {
+  background: #ff7d80;
+}
+
+/* the first screen: a few words, then the app itself */
+.hero {
+  height: auto;
+  min-height: 100svh;
+  padding-bottom: 2rem;
+  background: radial-gradient(70% 60% at 50% 62%, rgba(190, 30, 42, 0.34), transparent 72%);
+}
+.hero .wrap {
+  display: flex;
+  flex-direction: column;
+}
+h1 {
+  font-size: clamp(2.25rem, 5vw, 3.75rem);
+}
+.hero .lead {
+  max-width: 46rem;
+  margin-block: 0.875rem 1.75rem;
+}
+.app {
+  position: relative;
+  flex: 1 0 auto;
+  height: 28rem;
+  overflow: hidden;
+  border-radius: 0.875rem;
+  background: #080506;
+  box-shadow: 0 0 0 1px var(--line), var(--e3);
+}
+.app:fullscreen {
+  border-radius: 0;
+}
+.app .poster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 0 0;
+  filter: brightness(0.35);
+}
+.app[data-state="failed"] .poster {
+  filter: brightness(0.6);
+}
+.app[data-state="live"] .poster,
+.app:is([data-state="away"], [data-state="closed"]) .poster {
+  visibility: hidden;
+}
+
+/* the app draws on canvases; its buttons and fields lie over them, unseen, for keyboards and
+   screen readers */
+#surface {
+  position: absolute;
+  top: 0;
+  left: 0;
+  overflow: hidden;
+  background: #080506 center / cover;
+  transform-origin: 0 0;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.app:not([data-state="live"]) #surface {
+  visibility: hidden;
+}
+#surface > :is(canvas, #access, #access-overlay),
+:is(#access, #access-overlay) button {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+#back,
+#overlay {
+  display: none;
+}
+:is(#access, #access-overlay) button {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: transparent;
+  font-size: 1px;
+}
+:is(#access, #access-overlay) input {
+  position: absolute;
+  top: 0;
+  left: 0;
+  box-sizing: border-box;
+  min-width: 0;
+  margin: 0;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: #ece8e1;
+  caret-color: #ff4f55;
+  font: 14px blood-body;
+  pointer-events: auto;
+  user-select: text;
+  -webkit-user-select: text;
+}
+#surface :focus,
+#surface:focus {
+  outline: 0;
+}
+@media (forced-colors: active) {
+  #surface :focus-visible {
+    outline: 2px solid Highlight;
+  }
+}
+.blood-ui-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* what the frame says when the app is not on it */
+.app .state {
+  position: absolute;
+  inset: 0;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  padding: 1.5rem;
+  text-align: center;
+}
+.state.still,
+.app[data-state="loading"] .starting,
+.app[data-state="failed"] .broken,
+.app:is([data-state="away"], [data-state="closed"]) .gone {
+  display: flex;
+}
+.state p {
+  max-width: 30rem;
+  color: var(--ink);
+  font-weight: 600;
+}
+.state:not(.gone) p {
+  padding: 1rem 1.5rem;
+  border-radius: 0.75rem;
+  background: var(--raise);
+}
+.state img {
+  width: 6rem;
+}
+.again {
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* the lit room: blue on one side of the line, red on the other */
+.both {
+  background: var(--accent);
+}
+.both h2 {
+  color: var(--accent-ink);
+}
+.both p {
+  color: #3d070b;
+}
+.compare {
+  --x: 50%;
+  position: relative;
+  overflow: hidden;
+  border-radius: 0.875rem;
+  box-shadow: 0 1.5rem 3rem rgba(60, 0, 6, 0.4);
+}
+.compare img {
+  width: 100%;
+}
+.compare .over {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 0 0 var(--x));
+}
+.compare input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+.compare .line {
+  position: absolute;
+  inset: 0 auto 0 var(--x);
+  width: 3px;
+  translate: -50%;
+  background: var(--ink);
+  pointer-events: none;
+}
+.compare .line svg {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 3rem;
+  height: 3rem;
+  translate: -50% -50%;
+}
+.compare input:focus-visible + .line {
+  outline: 3px solid var(--accent-ink);
+}
+
+.facts div {
+  border-color: var(--line);
+}
+.ghost {
+  height: 14rem;
+  filter: none;
+}
+.end .facts {
+  margin-top: 2rem;
+}
+@media (min-width: 64rem) {
+  .both .wrap {
+    align-items: center;
+    min-height: calc(100svh - var(--top) - var(--foot));
+  }
+  .facts {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 39.99rem) {
+  .app {
+    height: min(34rem, 70svh);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .app[data-state="live"] #surface {
+    animation: on 1.1s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
