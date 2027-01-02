@@ -115,7 +115,7 @@ a {
   margin-left: auto;
 }
 .nav nav a,
-.lang a,
+.lang > *,
 .links a {
   display: inline-flex;
   align-items: center;
@@ -135,8 +135,16 @@ a {
   color: var(--ink);
   background: rgba(236, 232, 225, 0.09);
 }
-.lang a {
-  border: 1px solid var(--line);
+.lang {
+  display: flex;
+}
+.lang > * {
+  justify-content: center;
+  min-width: 2.75rem;
+}
+.lang [aria-current] {
+  color: var(--ink);
+  font-weight: 700;
 }
 
 h1,
