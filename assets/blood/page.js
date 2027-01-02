@@ -87,6 +87,8 @@ surface.addEventListener(
 // The app's own window buttons. Closing really closes it; minimising only puts it away.
 const again = app.querySelector(".again");
 function pressed(button) {
+  // 4: "Download Vulto" in the note about a part the page has not got.
+  if (button === 4) { location.href = "../"; return; }
   if (document.fullscreenElement) document.exitFullscreen();
   else if (button === 2) app.requestFullscreen?.().catch(() => {});
   if (button === 2) return;
